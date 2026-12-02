@@ -476,3 +476,8 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;gap:1
 .yt-btn{gap:8px}
 @media (max-width:600px){.play-group{justify-content:flex-start;width:100%}.play-group .play{flex:1 1 100%}}
 a.kakao-chip{text-decoration:none;transition:transform .2s var(--ease)}a.kakao-chip:hover{transform:translateY(-2px)}
+
+/* 계좌 예금주 진하게 */
+.acc small{font-size:14.5px;color:var(--ink-2)}
+.acc small .bank{font-weight:700;color:var(--ink)}
+.acc small .holder{font-weight:800;color:var(--ink)}

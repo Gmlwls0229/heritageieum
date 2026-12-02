@@ -445,7 +445,7 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
           <div class="amounts" role="group" aria-label="후원 금액">{amt_btns}</div>
           <p class="impact" id="impact" aria-live="polite"></p>
           <div class="acc">
-            <small>{e(basic.get("bank_name"))} · 예금주 {e(basic.get("bank_holder"))}</small>
+            <small><span class="bank">{e(basic.get("bank_name"))}</span> · 예금주 <b class="holder">{e(basic.get("bank_holder"))}</b></small>
             <div class="acc-row"><span class="no" id="accNo">{e(basic.get("bank_number"))}</span><button type="button" class="btn btn-jjok" id="copyAcc" style="padding:11px 18px;font-size:14px">계좌번호 복사</button></div>
           </div>
           <p class="note" id="giveNote"></p>
