@@ -1,0 +1,222 @@
+# 관리자 화면(Pages CMS, app.pagescms.org) 설정
+# 왼쪽 메뉴 하나가 content/ 폴더의 파일 하나입니다.
+
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: basic
+    label: 기본 정보 · 후원 계좌
+    type: file
+    path: content/basic.json
+    format: json
+    fields:
+      - { name: name, label: 선교팀 이름, type: string, required: true }
+      - { name: short_name, label: 짧은 이름 (맨 위 로고 옆), type: string, required: true }
+      - { name: slogan, label: 한 줄 소개, type: string }
+      - { name: description, label: 검색 결과에 보일 설명, type: text, description: "네이버·구글 검색 결과와 카카오톡 미리보기에 나오는 문장입니다. 2~3문장이 좋습니다." }
+      - { name: contact_name, label: 연락받는 분, type: string, description: "예: 김소연 간사" }
+      - { name: phone, label: 연락처, type: string }
+      - { name: kakao, label: 카카오톡 채널, type: string, description: "예: @헤리티지이음 (없으면 비워 두세요)" }
+      - { name: bank_name, label: 은행, type: string }
+      - { name: bank_holder, label: 예금주, type: string }
+      - { name: bank_number, label: 계좌번호, type: string }
+      - { name: youtube_url, label: 유튜브 채널 주소, type: string }
+      - { name: share_image, label: 링크 미리보기 이미지, type: image, description: "카카오톡·문자로 주소를 보낼 때 뜨는 사진입니다. 가로 1200 × 세로 630 정도가 좋습니다." }
+      - { name: domain, label: 사이트 주소, type: string, description: "바꾸지 마세요. https://heritageieum.kr" }
+      - { name: naver_verification, label: 네이버 소유 확인 코드, type: string, description: "네이버 서치어드바이저가 주는 content=\"...\" 안의 값만 넣습니다." }
+      - { name: google_verification, label: 구글 소유 확인 코드, type: string, description: "구글 Search Console이 주는 content=\"...\" 안의 값만 넣습니다." }
+
+  - name: home
+    label: 첫 화면 · 손편지
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - { name: hero_title, label: 큰 제목, type: text, description: "줄을 바꾸면 화면에서도 줄이 바뀝니다." }
+      - { name: hero_subtitle, label: 제목 아래 설명, type: text }
+      - { name: hero_button, label: 후원 버튼 글자, type: string }
+      - { name: letter_text, label: 손편지 내용, type: text, description: "실제로 받은 편지나 들은 말을 넣어 주세요." }
+      - { name: letter_from, label: 편지 보낸 분, type: string }
+      - { name: letter_note, label: 보낸 분 옆 작은 글씨, type: string, description: "예시 문구를 지우면 비워 두세요." }
+      - { name: card_title, label: 흰 카드 제목, type: string }
+      - { name: card_text, label: 흰 카드 내용, type: text }
+      - { name: video_button, label: 영상 버튼 글자, type: string }
+      - name: banner_videos
+        label: 배너 영상 (손편지 아래)
+        type: object
+        list: true
+        description: "소리 없이 계속 반복 재생됩니다. 여러 개를 넣으면 같은 크기로 위아래에 차례로 놓입니다. 유튜브 영상 주소를 그대로 붙여 넣으세요."
+        fields:
+          - { name: url, label: 유튜브 주소, type: string, required: true }
+          - { name: title, label: 제목, type: string }
+          - { name: caption, label: 설명, type: string }
+
+  - name: teams
+    label: 함께하는 네 팀
+    type: file
+    path: content/teams.json
+    format: json
+    fields:
+      - { name: kick, label: 제목 위 빨간 글씨, type: string }
+      - { name: title, label: 섹션 제목, type: text }
+      - { name: intro, label: 섹션 설명, type: text }
+      - name: teams
+        label: 팀
+        type: object
+        list: true
+        description: "순서대로 화면에 나옵니다. 첫 번째 팀이 가장 크게 보입니다."
+        fields:
+          - { name: name, label: 팀 이름, type: string, required: true }
+          - { name: tag, label: 작은 이름표, type: string, description: "예: 크로스오버 찬양팀" }
+          - { name: role, label: 맡은 일 (팀 소개 카드), type: string }
+          - { name: desc, label: 설명, type: text }
+          - { name: meta, label: 아래 작은 글씨, type: string }
+          - name: color
+            label: 카드 색
+            type: select
+            options:
+              values:
+                - { value: jjok, label: 쪽빛 (남색) }
+                - { value: hong, label: 연한 홍색 }
+                - { value: chija, label: 치자색 (노랑) }
+                - { value: ok, label: 옥색 (연두) }
+                - { value: so, label: 무명색 (베이지) }
+          - { name: leader, label: 팀장 이름, type: string, description: "공개해도 될 때만 넣으세요." }
+          - { name: members, label: 인원, type: string, description: "예: 8명" }
+          - { name: photo, label: 팀 사진, type: image }
+          - { name: photo_note, label: 사진 위 작은 글씨, type: string, description: "예시 사진일 때 출처를 적습니다. 실제 팀 사진으로 바꾸면 비워 두세요." }
+      - { name: request_text, label: 아래 띠 문장, type: text, description: "비워 두면 띠가 사라집니다." }
+      - { name: request_button, label: 아래 띠 버튼 글자, type: string }
+
+  - name: day
+    label: 섬김의 하루
+    type: file
+    path: content/day.json
+    format: json
+    fields:
+      - { name: title, label: 섹션 제목, type: text }
+      - { name: intro, label: 섹션 설명, type: text }
+      - name: steps
+        label: 단계
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 단계 이름, type: string, required: true }
+          - { name: desc, label: 설명, type: text }
+          - { name: team, label: 맡은 팀, type: string, description: "팀 이름을 똑같이 쓰면 그 팀 색 이름표가 붙습니다." }
+          - { name: phase, label: 묶음, type: string, description: "예: 준비 / 예배 전 / 예배 / 예배 후. 같은 묶음이 이어지면 한 칸으로 묶여 보입니다." }
+          - name: icon
+            label: 아이콘
+            type: select
+            options:
+              values:
+                - { value: church, label: 교회 }
+                - { value: bible, label: 성경 }
+                - { value: calendar, label: 달력 }
+                - { value: camera, label: 카메라 }
+                - { value: frame, label: 액자 }
+                - { value: soup, label: 국그릇 }
+                - { value: sunrise, label: 떠오르는 해 }
+                - { value: mic, label: 마이크 }
+                - { value: music, label: 음표 }
+                - { value: stage, label: 반짝이는 무대 }
+                - { value: gift, label: 선물 }
+                - { value: heart, label: 하트 }
+                - { value: car, label: 차 }
+
+  - name: photo
+    label: 장수사진 · 감사 쪽지
+    type: file
+    path: content/photo.json
+    format: json
+    fields:
+      - { name: title, label: 섹션 제목, type: text }
+      - { name: intro, label: 섹션 설명, type: text }
+      - { name: frame_photo, label: 액자에 넣을 대표 사진, type: image, description: "사진 주인공께 사이트에 올려도 되는지 꼭 여쭤 주세요." }
+      - { name: frame_badge, label: 사진 아래쪽에 겹치는 작은 글씨, type: string, description: "예: AI 이미지. 실제 사진으로 바꾸면 비워 두세요." }
+      - { name: frame_caption, label: 액자 아래 글씨, type: string }
+      - name: steps
+        label: 장수사진 순서
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 단계 이름, type: string }
+          - { name: desc, label: 설명, type: text }
+      - name: notes
+        label: 감사 쪽지
+        type: object
+        list: true
+        description: "실제로 들은 말만 넣어 주세요."
+        fields:
+          - { name: text, label: 들은 말, type: text }
+          - { name: who, label: 하신 분, type: string, description: "예: ○○교회 권사님" }
+
+  - name: about
+    label: 비전 · 팀 소개
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - { name: vision_quote, label: 비전 한 문장, type: text, description: "**두 별표** 사이 글자는 빨간색으로 강조됩니다." }
+      - name: vision
+        label: 비전 단계
+        type: object
+        list: true
+        fields:
+          - { name: when, label: 시기, type: string, description: "비워 두면 표시하지 않습니다." }
+          - { name: title, label: 제목, type: string }
+          - { name: desc, label: 설명, type: text }
+      - { name: about_title, label: 팀 소개 제목, type: string }
+      - { name: name_meaning, label: 이름의 뜻, type: text }
+      - { name: founded, label: 시작한 때, type: string }
+      - { name: people, label: 함께하는 사람, type: string, description: "비워 두면 표시하지 않습니다." }
+      - { name: church, label: 함께하는 교회, type: string }
+      - { name: region, label: 활동 지역, type: string, description: "비워 두면 표시하지 않습니다." }
+      - { name: affiliation, label: 소속, type: string, description: "비워 두면 표시하지 않습니다." }
+      - { name: lead, label: 굵은 첫 문장, type: text }
+      - { name: story, label: 이야기, type: text, description: "빈 줄을 넣으면 문단이 나뉩니다." }
+
+  - name: give
+    label: 후원 안내
+    type: file
+    path: content/give.json
+    format: json
+    fields:
+      - { name: title, label: 섹션 제목, type: text }
+      - { name: intro, label: 섹션 설명, type: text }
+      - name: amounts
+        label: 후원 금액 버튼
+        type: object
+        list: true
+        fields:
+          - { name: amount, label: 금액 (숫자만), type: number }
+          - { name: once, label: 한 번 후원 때 쓰임, type: text, description: "예: 3만 원이면 …합니다. ('이면' 앞이 굵게 보입니다)" }
+          - { name: monthly, label: 매달 후원 때 쓰임, type: text }
+      - { name: once_note, label: 한 번 후원 안내 문구, type: text }
+      - { name: monthly_note, label: 매달 후원 안내 문구, type: text }
+      - name: usage
+        label: 후원금 쓰임 비율
+        type: object
+        list: true
+        description: "비율을 모두 더해 100이 되게 해 주세요."
+        fields:
+          - { name: label, label: 항목, type: string }
+          - { name: percent, label: 비율 (%), type: number }
+      - { name: contact_text, label: 문의 카드 문장, type: text }
+      - { name: supporters, label: 함께하는 분들 (후원 교회·단체 이름), type: string, list: true }
+
+  - name: faq
+    label: 자주 묻는 질문
+    type: file
+    path: content/faq.json
+    format: json
+    fields:
+      - name: items
+        label: 질문
+        type: object
+        list: true
+        fields:
+          - { name: q, label: 질문, type: string }
+          - { name: a, label: 답, type: text }

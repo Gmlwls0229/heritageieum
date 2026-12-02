@@ -1,0 +1,57 @@
+{
+  "kick": "헤리티지이음 함께하는 팀",
+  "title": "같은 날, 네 팀이\n한 교회를 찾아갑니다",
+  "intro": "예배 전 사진 촬영팀, 식사 나눔팀, 찬양하는 팀이 함께 한 차에 타고 갑니다.\n각자 잘하는 것으로 한 교회의 하루를 채웁니다.",
+  "teams": [
+    {
+      "name": "이음찬양단",
+      "tag": "오프닝 찬양팀",
+      "role": "예배 전 오프닝 찬양",
+      "desc": "예배가 시작되기 전, 여는 찬양으로 마음을 모읍니다. 처음 만나는 교회의 성도님들과 한 목소리가 되는 첫 순서입니다.",
+      "meta": "예배 전 오프닝 찬양",
+      "color": "jjok",
+      "leader": "",
+      "members": "",
+      "photo": "/images/team-ieumchanyang-example.jpg",
+      "photo_note": "예시 · 청춘찬양단 영상 장면"
+    },
+    {
+      "name": "해피이음",
+      "tag": "크로스오버 찬양팀",
+      "role": "특별공연",
+      "desc": "찬양에 다양한 장르를 더한 크로스오버 무대로, 예배 가운데 특별공연 순서를 맡습니다. 처음 듣는 분도, 오래 교회를 다닌 분도 함께 웃고 함께 부르는 시간입니다.",
+      "meta": "특별공연",
+      "color": "hong",
+      "leader": "",
+      "members": "",
+      "photo": "/images/team-happyieum-example.jpg",
+      "photo_note": "예시 · 크룩스 영상 장면"
+    },
+    {
+      "name": "이음미디어",
+      "tag": "사진 · 영상",
+      "role": "장수사진 촬영, 예배 영상 제작",
+      "desc": "어르신들의 장수사진을 정성껏 찍어 액자에 담아 보내 드리고, 그날의 예배 전체를 촬영해 유튜브와 SNS에 올립니다.",
+      "meta": "장수사진 · 예배 영상",
+      "color": "chija",
+      "leader": "",
+      "members": "",
+      "photo": "/images/team-media-example.jpg",
+      "photo_note": "AI 이미지"
+    },
+    {
+      "name": "이음나눔",
+      "tag": "음식 나눔",
+      "role": "식사 준비와 나눔",
+      "desc": "예배 전, 오랜 시간 정성껏 끓인 곰탕을 함께 나눕니다. 같은 상에 둘러앉아 밥을 먹으며 처음 만난 성도님들과 마음을 엽니다.",
+      "meta": "예배 전 나눔 식사",
+      "color": "ok",
+      "leader": "",
+      "members": "",
+      "photo": "/images/team-share-example.jpg",
+      "photo_note": "AI 이미지"
+    }
+  ],
+  "request_text": "",
+  "request_button": "방문 요청하기"
+}
