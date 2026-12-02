@@ -126,7 +126,7 @@ content:
                 - { value: bible, label: 성경 }
                 - { value: calendar, label: 달력 }
                 - { value: camera, label: 카메라 }
-                - { value: frame, label: 액자 }
+                - { value: frame, label: 사진 }
                 - { value: soup, label: 국그릇 }
                 - { value: sunrise, label: 떠오르는 해 }
                 - { value: mic, label: 마이크 }
@@ -144,9 +144,9 @@ content:
     fields:
       - { name: title, label: 섹션 제목, type: text }
       - { name: intro, label: 섹션 설명, type: text }
-      - { name: frame_photo, label: 액자에 넣을 대표 사진, type: image, description: "사진 주인공께 사이트에 올려도 되는지 꼭 여쭤 주세요." }
+      - { name: frame_photo, label: 대표 장수사진, type: image, description: "사진 주인공께 사이트에 올려도 되는지 꼭 여쭤 주세요." }
       - { name: frame_badge, label: 사진 아래쪽에 겹치는 작은 글씨, type: string, description: "예: AI 이미지. 실제 사진으로 바꾸면 비워 두세요." }
-      - { name: frame_caption, label: 액자 아래 글씨, type: string }
+      - { name: frame_caption, label: 사진 아래 글씨, type: string }
       - name: steps
         label: 장수사진 순서
         type: object
