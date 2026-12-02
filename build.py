@@ -460,7 +460,7 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
             <span class="tag">교회 방문 요청 · 함께 섬기기</span>
             <p style="color:var(--ink)">{nl(give.get("contact_text"))}</p>
             <p class="contact-who">{e(basic.get("contact_name"))}</p><p style="font-size:20px;font-weight:900;color:var(--ink);user-select:all;margin-top:-6px">{e(basic.get("phone"))}</p>
-            {f'<p class="kakao-chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z"/></svg><span>카카오톡 채널</span><b>{e(basic.get("kakao"))}</b></p>' if basic.get("kakao") else ""}
+            {(f'<a class="kakao-chip" href="{e(basic["kakao_url"])}" target="_blank" rel="noopener">' + '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z"/></svg><span>카카오톡 채널</span><b>' + e(basic.get("kakao")) + '</b></a>' if basic.get('kakao_url') else f'<p class="kakao-chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.5.1.9.1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z"/></svg><span>카카오톡 채널</span><b>{e(basic.get("kakao"))}</b></p>') if basic.get("kakao") else ""}
           </div>
         </div>
       </div>

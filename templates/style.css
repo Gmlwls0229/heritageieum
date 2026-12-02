@@ -475,3 +475,4 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;gap:1
 .yt-group{display:flex;flex-wrap:wrap;gap:10px}
 .yt-btn{gap:8px}
 @media (max-width:600px){.play-group{justify-content:flex-start;width:100%}.play-group .play{flex:1 1 100%}}
+a.kakao-chip{text-decoration:none;transition:transform .2s var(--ease)}a.kakao-chip:hover{transform:translateY(-2px)}

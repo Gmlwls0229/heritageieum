@@ -19,6 +19,7 @@ content:
       - { name: contact_name, label: 연락받는 분, type: string, description: "예: 김소연 간사" }
       - { name: phone, label: 연락처, type: string }
       - { name: kakao, label: 카카오톡 채널, type: string, description: "예: @헤리티지이음 (없으면 비워 두세요)" }
+      - { name: kakao_url, label: 카카오톡 채널 주소, type: string, description: "예: https://pf.kakao.com/_abcde — 넣으면 노란 칩을 누를 때 채널로 이동합니다." }
       - { name: bank_name, label: 은행, type: string }
       - { name: bank_holder, label: 예금주, type: string }
       - { name: bank_number, label: 계좌번호, type: string }
