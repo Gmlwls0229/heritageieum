@@ -481,3 +481,4 @@ a.kakao-chip{text-decoration:none;transition:transform .2s var(--ease)}a.kakao-c
 .acc small{font-size:14.5px;color:var(--ink-2)}
 .acc small .bank{font-weight:700;color:var(--ink)}
 .acc small .holder{font-weight:800;color:var(--ink)}
+.hero .sub{max-width:40em}
