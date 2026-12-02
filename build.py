@@ -138,7 +138,7 @@ def build(preview=False):
         "alternateName": [basic.get("short_name"), "헤리티지 이음", "Heritage Ieum"],
         "description": basic.get("description"),
         "subOrganization": [{"@type": "Organization", "name": t.get("name")} for t in team_list],
-        "sameAs": [u for u in [basic.get("youtube_url")] if u and u.rstrip("/") != "https://www.youtube.com"],
+        "sameAs": [c.get("url") for c in (basic.get("youtube_channels") or []) if c.get("url")] or [u for u in [basic.get("youtube_url")] if u and u.rstrip("/") != "https://www.youtube.com"],
     }
     keywords = ", ".join([basic.get("short_name", ""), basic.get("name", ""), "헤리티지 이음"]
                          + [t.get("name", "") for t in team_list]
@@ -246,6 +246,16 @@ def build(preview=False):
     faq_html = "".join(f'<details><summary>{e(f.get("q"))}</summary>{paras(f.get("a"))}</details>' for f in faq.get("items", []))
 
     yt = e(basic.get("youtube_url") or "https://www.youtube.com/")
+    chans = [c for c in (basic.get("youtube_channels") or []) if c.get("url")]
+    if not chans:
+        chans = [{"label": "유튜브 채널", "note": "", "url": basic.get("youtube_url") or "https://www.youtube.com/"}]
+    play_btns = "".join(
+        f'<a class="play" href="{e(c["url"])}" target="_blank" rel="noopener"><b aria-hidden="true">▶</b>'
+        f'<span class="play-txt"><small>{e(c.get("note"))}</small>{e(c.get("label"))}</span></a>' for c in chans)
+    foot_btns = "".join(
+        f'<a class="btn btn-line yt-btn" href="{e(c["url"])}" target="_blank" rel="noopener">'
+        f'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>'
+        f'{e(c.get("label"))} ↗</a>' for c in chans)
     vids = []
     for v in home.get("banner_videos") or []:
         vid = youtube_id(v.get("url"))
@@ -345,7 +355,7 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
           <p>{nl(home.get("card_text"))}</p>
           <small>{team_names}</small>
         </div>
-        <a class="play" href="{yt}" target="_blank" rel="noopener"><b aria-hidden="true">▶</b>{e(home.get("video_button"))}</a>
+        <div class="play-group">{play_btns}</div>
       </div>
     </div>
   </div>
@@ -470,7 +480,7 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
   <div class="wrap">
     <div class="top">
       <div><a class="brand" href="#top">{MARK}{e(basic.get("short_name"))}</a><p class="slogan">{e(basic.get("slogan"))}</p><p style="margin-top:6px">{team_names}</p></div>
-      <a class="btn btn-line" href="{yt}" target="_blank" rel="noopener">유튜브 채널 ↗</a>
+      <div class="yt-group">{foot_btns}</div>
     </div>
     <div class="bottom"><span>© {e(basic.get("name"))}</span><span>문의 {e(basic.get("contact_name"))} {e(basic.get("phone"))}{f' · 카카오톡 {e(basic.get("kakao"))}' if basic.get("kakao") else ""}</span></div>
   </div>

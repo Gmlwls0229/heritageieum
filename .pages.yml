@@ -23,6 +23,15 @@ content:
       - { name: bank_holder, label: 예금주, type: string }
       - { name: bank_number, label: 계좌번호, type: string }
       - { name: youtube_url, label: 유튜브 채널 주소, type: string }
+      - name: youtube_channels
+        label: 유튜브 채널들
+        type: object
+        list: true
+        description: "손편지 아래와 맨 아래에 버튼으로 나란히 나옵니다."
+        fields:
+          - { name: label, label: 채널 이름, type: string }
+          - { name: note, label: 위 작은 글씨, type: string, description: "예: 교회 유튜브" }
+          - { name: url, label: 채널 주소, type: string }
       - { name: share_image, label: 링크 미리보기 이미지, type: image, description: "카카오톡·문자로 주소를 보낼 때 뜨는 사진입니다. 가로 1200 × 세로 630 정도가 좋습니다." }
       - { name: domain, label: 사이트 주소, type: string, description: "바꾸지 마세요. https://heritageieum.kr" }
       - { name: naver_verification, label: 네이버 소유 확인 코드, type: string, description: "네이버 서치어드바이저가 주는 content=\"...\" 안의 값만 넣습니다." }

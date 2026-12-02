@@ -467,3 +467,11 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;gap:1
   .steps-box.simple .step p{flex:1 0 auto}
   .steps-box.simple .step .who,.steps-box.simple .step small{margin-top:14px;font-size:12px;font-weight:800;line-height:1.5;padding:4px 12px;border-radius:99px}
 }
+
+/* 유튜브 채널 두 개 고르기 */
+.play-group{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.play-txt{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+.play-txt small{font-size:12px;font-weight:600;color:var(--muted)}
+.yt-group{display:flex;flex-wrap:wrap;gap:10px}
+.yt-btn{gap:8px}
+@media (max-width:600px){.play-group{justify-content:flex-start;width:100%}.play-group .play{flex:1 1 100%}}

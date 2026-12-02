@@ -6,6 +6,18 @@
   "domain": "https://heritageieum.kr",
   "share_image": "",
   "youtube_url": "https://www.youtube.com/channel/UCmsB7uaBEdtw9eKD0o8rYuA",
+  "youtube_channels": [
+    {
+      "label": "DI Heritage",
+      "note": "교회 유튜브",
+      "url": "https://www.youtube.com/channel/UCmsB7uaBEdtw9eKD0o8rYuA"
+    },
+    {
+      "label": "이음찬양단",
+      "note": "찬양 유튜브",
+      "url": "https://www.youtube.com/channel/UCUdvF-oEGcwmyWDPS0Zwzwg"
+    }
+  ],
   "contact_name": "노희진 간사",
   "phone": "010-2090-3112",
   "kakao": "@헤리티지이음",
