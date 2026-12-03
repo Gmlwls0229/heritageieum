@@ -55,3 +55,5 @@
     });
   });
 })();
+
+(function(){document.querySelectorAll('[data-confirm]').forEach(function(a){a.addEventListener('click',function(ev){if(!window.confirm(a.getAttribute('data-confirm')))ev.preventDefault();});});})();
