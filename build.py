@@ -482,7 +482,7 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
       <div><a class="brand" href="#top">{MARK}{e(basic.get("short_name"))}</a><p class="slogan">{e(basic.get("slogan"))}</p><p style="margin-top:6px">{team_names}</p></div>
       <div class="yt-group">{foot_btns}</div>
     </div>
-    <div class="bottom"><span>© {e(basic.get("name"))}</span><span>문의 {e(basic.get("contact_name"))} <a class="foot-link" href="tel:{re.sub(r'[^0-9+]', '', basic.get("phone", ""))}" data-confirm="{e(basic.get("contact_name"))}({e(basic.get("phone"))})에 전화를 거시겠어요?">{e(basic.get("phone"))}</a>{(' · <a class="foot-link" href="' + e(basic["kakao_url"]) + '" target="_blank" rel="noopener" data-confirm="카카오톡 ‘' + e(basic.get("kakao")) + '’ 채널로 이동할까요?">카카오톡 ' + e(basic.get("kakao")) + '</a>' if basic.get("kakao_url") else f' · 카카오톡 {e(basic.get("kakao"))}') if basic.get("kakao") else ""}</span></div>
+    <div class="bottom"><span>© {e(basic.get("name"))}</span><span>문의 {e(basic.get("contact_name"))} {e(basic.get("phone"))}{f' · 카카오톡 {e(basic.get("kakao"))}' if basic.get("kakao") else ""}</span></div>
   </div>
 </footer>
 
