@@ -439,8 +439,8 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
           <h3>계좌로 후원하기</h3>
           <p class="sub">금액을 고르면 그 후원으로 할 수 있는 일을 보여 드려요.</p>
           <div class="tabs" role="tablist" aria-label="후원 방식">
-            <button type="button" role="tab" id="tab-once" aria-selected="true">한 번 후원</button>
-            <button type="button" role="tab" id="tab-month" aria-selected="false">매달 후원</button>
+            <button type="button" role="tab" id="tab-month" aria-selected="true">매달 후원</button>
+            <button type="button" role="tab" id="tab-once" aria-selected="false">한 번 후원</button>
           </div>
           <div class="amounts" role="group" aria-label="후원 금액">{amt_btns}</div>
           <p class="impact" id="impact" aria-live="polite"></p>

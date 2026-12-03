@@ -5,7 +5,7 @@
 
   var data={amounts:[]};
   try{data=JSON.parse(document.getElementById('give-data').textContent);}catch(e){}
-  var mode='once',cur=data.default||0;
+  var mode='month',cur=data.default||0;
   var btns=document.querySelectorAll('.amounts button'),impact=document.getElementById('impact'),note=document.getElementById('giveNote');
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function bold(s){var t=esc(s),i=t.indexOf('이면');return i>0?'<b>'+t.slice(0,i)+'</b>'+t.slice(i):t;}
