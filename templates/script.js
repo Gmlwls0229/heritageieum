@@ -55,3 +55,8 @@
     });
   });
 })();
+
+(function(){var l=document.querySelector('.sup-list'),b=document.querySelector('.sup-more');if(!l||!b)return;
+function chk(){if(l.classList.contains('open'))return;b.hidden=l.scrollHeight<=l.clientHeight+2;}
+chk();window.addEventListener('resize',chk);
+b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'접기':'전체보기';if(!o)chk();});})();

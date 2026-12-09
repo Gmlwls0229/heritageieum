@@ -486,3 +486,15 @@ a.kakao-chip{text-decoration:none;transition:transform .2s var(--ease)}a.kakao-c
 /* 장수사진: 액자 대신 인화 사진 느낌 (흰 테두리) */
 .frame .pic{border:0;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .frame{padding:16px 16px 14px;border-radius:4px}
+
+/* 함께하는 분들 명단: 한 줄 + 전체보기 */
+.supporters .sup-main{flex:1 1 420px;min-width:0}
+.sup-head{display:flex;align-items:center;gap:10px}
+.sup-head span{font-size:13px;color:rgba(255,255,255,.6)}
+.sup-more{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:3px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sup-more:hover{background:rgba(255,255,255,.12)}
+.sup-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-height:36px;overflow:hidden}
+.sup-list.open{max-height:none}
+.sup-list li{background:rgba(255,255,255,.12);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;color:#fff;line-height:26px;white-space:nowrap}
+.sup-list li small{font-size:12px;font-weight:500;color:rgba(255,255,255,.65);margin-left:2px}
+.supporters .sup-note{font-size:12px;color:rgba(255,255,255,.5);margin-top:10px}

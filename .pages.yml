@@ -215,7 +215,7 @@ content:
           - { name: label, label: 항목, type: string }
           - { name: percent, label: 비율 (%), type: number }
       - { name: contact_text, label: 문의 카드 문장, type: text }
-      - { name: supporters, label: 함께하는 분들 (후원 교회·단체 이름), type: string, list: true }
+      - { name: supporters, label: 함께하는 분들 (예 홍길동(12) — 이름 또는 교회명 뒤 괄호에 계좌·전화 뒤 두 자리), type: string, list: true }
 
   - name: faq
     label: 자주 묻는 질문

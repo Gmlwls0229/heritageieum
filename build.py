@@ -238,7 +238,13 @@ def build(preview=False):
     use_bar = "".join(f'<i style="width:{float(u.get("percent") or 0)}%;background:{use_colors[i % 5]}"></i>' for i, u in enumerate(usage))
     use_legend = "".join(f'<span style="--c:{use_colors[i % 5]}">{e(u.get("label"))} <b>{e(u.get("percent"))}%</b></span>' for i, u in enumerate(usage))
     supporters = give.get("supporters") or []
-    sup_html = (f'<div><b>함께하는 분들</b><p>{" · ".join(e(s) for s in supporters)}</p></div>'
+    def sup_chip(x):
+        m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", x)
+        return (f'<li>{e(m.group(1))}<small>({e(m.group(2))})</small></li>' if m else f'<li>{e(x)}</li>')
+    sup_html = (f'<div class="sup-main"><div class="sup-head"><b>함께하는 분들</b>'
+                f'<button type="button" class="sup-more" aria-expanded="false" hidden>전체보기</button></div>'
+                f'<ul class="sup-list">{"".join(sup_chip(x) for x in supporters)}</ul>'
+                f'<p class="sup-note">( ) 안은 계좌번호 또는 전화번호 뒤 두 자리입니다.</p></div>'
                 f'<a class="btn btn-chija" href="#give">함께하기</a>' if supporters else
                 '<div><b>함께하는 분들</b><p>후원해 주신 교회와 단체, 개인의 이름을 이 자리에 감사히 싣습니다.</p></div>'
                 '<a class="btn btn-chija" href="#give">첫 후원자가 되어 주세요</a>')
