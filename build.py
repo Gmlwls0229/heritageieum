@@ -353,12 +353,12 @@ html,body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
   <div class="wrap letter-wrap">
     <div class="letter">
       <div class="stamp" aria-hidden="true">{MARK}</div>
-      <p class="hand">{nl(home.get("letter_text"))}</p>
+      <p class="hand">{"".join(f'<span class="ln">{e(x)}</span>' for x in (home.get("letter_text") or "").split(chr(10)) if x.strip())}</p>
       <p class="hand from">{e(home.get("letter_from"))}<small>{e(home.get("letter_note"))}</small></p>
       <div class="letter-foot">
         <div class="note-card">
           <span class="kicker">{PIN.replace('width="14" height="14"', 'width="16" height="16"')}{e(home.get("card_title"))}</span>
-          <p>{nl(home.get("card_text"))}</p>
+          <p>{"".join(f'<span class="ln">{e(x)}</span>' for x in (home.get("card_text") or "").split(chr(10)) if x.strip())}</p>
           <small>{team_names}</small>
         </div>
         <div class="play-group">{play_btns}</div>

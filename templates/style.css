@@ -306,7 +306,7 @@ footer .bottom{padding-top:22px;display:flex;justify-content:space-between;gap:1
   .letter .hand{--fs:34px;--lh:56px}
   .letter .from{--fs:28px}
 }
-@media (max-width:600px){.note-card p{font-size:17px}.note-card p br{display:none}}
+@media (max-width:600px){.note-card p{font-size:17px}}
 
 /* 손편지 아래 유튜브 배너 (자동 재생 · 반복) */
 .video-banner-wrap{margin-top:28px}
@@ -498,3 +498,7 @@ a.kakao-chip{text-decoration:none;transition:transform .2s var(--ease)}a.kakao-c
 .sup-list li{background:rgba(255,255,255,.12);border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700;color:#fff;line-height:22px;white-space:nowrap}
 .sup-list li small{font-size:11px;font-weight:500;color:rgba(255,255,255,.65);margin-left:2px}
 .supporters .sup-note{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:8px}
+
+/* 유튜브 카드 문구: 문장마다 한 줄, 좁은 화면에서는 고르게 나눔 */
+.note-card p .ln{display:block;text-wrap:balance}
+.letter-wrap .hand .ln{display:block;text-wrap:balance}
